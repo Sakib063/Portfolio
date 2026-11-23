@@ -1,4 +1,7 @@
 import image from '../assets/self.jpg'
+// Imported (not served from /public) so the built file name changes with the content,
+// which stops browsers from serving a cached old copy after the CV is replaced.
+import resume from '../assets/saadman-resume.pdf'
 import CountUp from "react-countup";
 import Layout from "../components/layout.jsx";
 import Button from "../components/button.jsx";
@@ -43,7 +46,7 @@ const Index = () => {
                     </div>
                     <div className='flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start'>
                         <Button label='View My Projects' icon='desktop-sharp' to='/projects'/>
-                        <Button label='Download My CV' icon='cloud-download-sharp' href='/cv.pdf'
+                        <Button label='Download My CV' icon='cloud-download-sharp' href={resume}
                                 download='saadman-resume.pdf'/>
                         <Button label='More About Me' icon='arrow-forward-sharp' to='/about-me'/>
                     </div>
