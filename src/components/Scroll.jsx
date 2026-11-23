@@ -1,24 +1,25 @@
 import {useEffect, useState} from "react";
 
-const Scroll=()=>{
+const Scroll = () => {
     const [scrollProgress, setScrollProgress] = useState(0);
 
-    const updateScrollProgress = () => {
-        const scrollTop = document.documentElement.scrollTop;
-        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const progress = (scrollTop / scrollHeight) * 100;
-        setScrollProgress(progress);
-    };
-
     useEffect(() => {
-        window.addEventListener('scroll', updateScrollProgress);
+        const update = () => {
+            const el = document.documentElement
+            const max = el.scrollHeight - el.clientHeight
+            setScrollProgress(max > 0 ? (el.scrollTop / max) * 100 : 0)
+        }
+        update()
+        window.addEventListener('scroll', update, {passive: true});
+        window.addEventListener('resize', update);
         return () => {
-            window.removeEventListener('scroll', updateScrollProgress);
+            window.removeEventListener('scroll', update);
+            window.removeEventListener('resize', update);
         };
     }, []);
 
     return (
-        <div className="fixed top-0 left-0 h-1 z-50" style={{ width: `${scrollProgress}%`, backgroundColor: '#068BF7' }}></div>
+        <div className="fixed left-0 top-0 z-[60] h-1 bg-brand" style={{width: `${scrollProgress}%`}}></div>
     );
 };
 

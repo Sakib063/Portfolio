@@ -1,103 +1,100 @@
-import Header from "../components/header.jsx";
-import {useRef} from "react";
+import {useRef, useState} from "react";
 import emailjs from '@emailjs/browser';
-import Scroll from "../components/Scroll.jsx";
-import Animate from "../components/animate.jsx";
-import ButtonCircle from "../components/button_circle.jsx";
-import ButtonLink from "../components/button_link.jsx";
 import {toast, Toaster} from "react-hot-toast";
+import Layout from "../components/layout.jsx";
+import Button from "../components/button.jsx";
+import {PageTitle} from "../components/headings.jsx";
 
-const Contact=()=>{
-    const form=useRef()
-    const send_mail=(e)=>{
+const SOCIALS = [
+    {href: 'https://github.com/Sakib063', icon: 'logo-github', label: 'GitHub'},
+    {href: 'https://www.linkedin.com/in/saadman-sakib-mihad-507000279/', icon: 'logo-linkedin', label: 'LinkedIn'},
+]
+
+const CONTACTS = [
+    {icon: 'mail-unread-sharp', label: 'Mail Me', value: 'saadmansakib275@gmail.com', href: 'mailto:saadmansakib275@gmail.com'},
+    {icon: 'phone-portrait-sharp', label: 'Call Me', value: '+8801635028005', href: 'tel:+8801635028005'},
+]
+
+const FIELD = 'w-full bg-surface px-6 py-3 text-white placeholder-white/50 transition-shadow duration-300 focus:outline-none focus:ring-2 focus:ring-brand'
+
+const Contact = () => {
+    const form = useRef()
+    const [sending, setSending] = useState(false)
+
+    const send_mail = (e) => {
         e.preventDefault()
-
-        emailjs.sendForm('service_fk09fp2','template_xuna3if', form.current,{
-            publicKey:'S9nQhuUlez6wAQ0QD'
+        setSending(true)
+        emailjs.sendForm('service_fk09fp2', 'template_xuna3if', form.current, {
+            publicKey: 'S9nQhuUlez6wAQ0QD'
         }).then(
-            ()=>{
+            () => {
                 toast.success('Mail Sent Successfully!')
                 form.current.reset();
             },
-            (err)=>{
+            (err) => {
                 toast.error("An Error Occurred.")
                 console.log(err.text)
             }
-        )
+        ).finally(() => setSending(false))
     }
 
-    return(
+    return (
         <>
-            <Toaster position="top-right" reverseOrder={false} />
-            <Animate>
-                <Header label={'GET IN TOUCH'}/>
-                <Scroll/>
-                <div className='hidden text-white md:block fixed right-10 top-[30%] z-50'>
-                    <ButtonCircle className='cursor-pointer' label={'HOME'} icon={'home-sharp'} link={'/'} page={false}/>
-                </div>
-                <div className='hidden text-white md:block fixed right-10 top-[40%] z-50'>
-                    <ButtonCircle className='cursor-pointer' label={'ABOUT'} icon={'person-sharp'} link={'/about-me'} page={false}/>
-                </div>
-                <div className='hidden text-white md:block fixed right-10 top-[50%] z-50'>
-                    <ButtonCircle className='cursor-pointer' label={'PROJECTS'} icon={'code-slash-sharp'} link={'/projects'} page={false}/>
-                </div>
-                <div className='hidden text-white md:block fixed right-10 top-[60%] z-50'>
-                    <ButtonCircle className='cursor-pointer' label={'STORIES'} icon={'book-sharp'} link={'/my-stories'} page={false}/>
-                </div>
-                <div className='hidden text-white md:block fixed right-10 top-[70%] z-50'>
-                    <ButtonCircle className='cursor-pointer' label={'CONTACT'} icon={'call-sharp'} page={true}/>
-                </div>
-                <h1 className='hidden md:block text-white text-6xl font-black text-center leading-[62px] mt-10'>
-                    GET IN <span className='text-[#068BF7]'>TOUCH</span>
-                </h1>
-                <div className='md:flex justify-between items-center mx-auto my-28 text-white w-3/4'>
-                    <div className='md:w-1/4 text-left'>
-                        <h2 className='text-2xl font-bold'>Shoot me a DM!</h2>
-                        <p className='my-4'>
-                            Please do not hesitate to contact me. I am always up for talking about fresh
-                            endeavors, original concepts, or chances to contribute to your goals.
-                        </p>
-                        <p className='text-5xl flex'>
-                            <ion-icon name="mail-unread-sharp"></ion-icon>
-                            <span className='text-base ml-2 my-auto'>
-                                Mail Me
-                                <p className='text-sm'>saadmansakib275@gmail.com</p>
-                            </span>
-                        </p>
-                        <p className='text-5xl flex my-4'>
-                            <ion-icon name="phone-portrait"></ion-icon>
-                            <span className='text-base ml-2 my-auto'>
-                                Call Me
-                                <p className='text-sm'>+8801635028005</p>
-                            </span>
-                        </p>
-                        <p className='my-8 flex justify-center'>
-                            <a href='https://github.com/Sakib063' target="_blank"
-                               className='m-4 text-3xl p-2 bg-[#252525] hover:bg-[#068BF7] rounded-full flex justify-center items-center'>
-                                <ion-icon name="logo-github"></ion-icon>
-                            </a>
-                            <a href='https://www.linkedin.com/in/saadman-sakib-mihad-507000279/' target="_blank"
-                               className='m-4 text-3xl p-2 bg-[#252525] hover:bg-[#068BF7] rounded-full flex justify-center items-center'>
-                                <ion-icon name="logo-linkedin"></ion-icon>
-                            </a>
-                            <a href='https://www.facebook.com/share/14hPRpySP1/' target="_blank"
-                               className='m-4 text-3xl p-2 bg-[#252525] hover:bg-[#068BF7] rounded-full flex justify-center items-center'>
-                                <ion-icon name="logo-facebook"></ion-icon>
-                            </a>
-                        </p>
-                    </div>
+            <Toaster position="top-right" toastOptions={{
+                style: {background: '#252525', color: '#fff'},
+                success: {iconTheme: {primary: '#068BF7', secondary: '#fff'}},
+            }}/>
+            <Layout text='GET IN' accent='TOUCH'>
+                <PageTitle text='GET IN' accent='TOUCH'/>
+                <div className='grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16'>
                     <div>
-                        <form ref={form} onSubmit={send_mail}>
-                            <input type='text' name='name' autoComplete="off" placeholder='Your Name' className='bg-[#252525] rounded-full p-2.5 px-6 mr-4 w-full sm:w-auto mt-12 mb-4 md:my-2 focus:outline-none focus:border-[#068BF7] focus:ring focus:ring-[#068BF7]'/>
-                            <input type='email' name='email' autoComplete="off" placeholder='Your Email' className='bg-[#252525] rounded-full p-2.5 px-6 mr-4 w-full sm:w-auto my-4 md:my-2 focus:outline-none focus:border-[#068BF7] focus:ring focus:ring-[#068BF7]'/>
-                            <input type='text' name='form_subject' autoComplete="off" placeholder='Your Subject' className='bg-[#252525] rounded-full p-2.5 px-6 w-full sm:w-auto my-4 md:my-2 focus:outline-none focus:border-[#068BF7] focus:ring focus:ring-[#068BF7]'/>
-                            <br/>
-                            <textarea name='message' autoComplete="off" placeholder='Your Message' rows='5' className='bg-[#252525] w-full rounded-xl p-4 my-8 focus:outline-none focus:border-[#068BF7] focus:ring focus:ring-[#068BF7]'></textarea>
-                            <button type='submit'><ButtonLink label={'Send Your Message'} icon={'chatbox-sharp'} /></button>
-                        </form>
+                        <h2 className='text-2xl font-bold'>Shoot me a DM!</h2>
+                        <p className='my-4 leading-relaxed'>
+                            Please do not hesitate to contact me. I am always up for talking about fresh endeavors,
+                            original concepts, or chances to contribute to your goals.
+                        </p>
+                        <ul className='my-6 space-y-4'>
+                            {CONTACTS.map(item => (
+                                <li key={item.label}>
+                                    <a href={item.href}
+                                       className='flex items-center gap-3 transition-colors duration-300 hover:text-brand'>
+                                        <span className='flex text-4xl text-brand'><ion-icon name={item.icon}></ion-icon></span>
+                                        <span>
+                                            <span className='block'>{item.label}</span>
+                                            <span className='block break-all text-sm text-white/80'>{item.value}</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className='flex justify-center gap-6 lg:justify-start'>
+                            {SOCIALS.map(s => (
+                                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
+                                   aria-label={s.label}
+                                   className='flex h-12 w-12 items-center justify-center rounded-full bg-surface text-2xl transition-colors duration-300 hover:bg-brand'>
+                                    <ion-icon name={s.icon}></ion-icon>
+                                </a>
+                            ))}
+                        </div>
                     </div>
+                    <form ref={form} onSubmit={send_mail} className='flex flex-col gap-4'>
+                        <div className='grid gap-4 sm:grid-cols-2'>
+                            <input type='text' name='name' required autoComplete="off" placeholder='Your Name'
+                                   aria-label='Your Name' className={`${FIELD} rounded-full`}/>
+                            <input type='email' name='email' required autoComplete="off" placeholder='Your Email'
+                                   aria-label='Your Email' className={`${FIELD} rounded-full`}/>
+                        </div>
+                        <input type='text' name='form_subject' autoComplete="off" placeholder='Your Subject'
+                               aria-label='Your Subject' className={`${FIELD} rounded-full`}/>
+                        <textarea name='message' required placeholder='Your Message' rows='6'
+                                  aria-label='Your Message' className={`${FIELD} rounded-xl py-4`}></textarea>
+                        <div className='mt-2 flex justify-center lg:justify-start'>
+                            <Button type='submit' label={sending ? 'Sending...' : 'Send Your Message'}
+                                    icon='chatbox-sharp' disabled={sending}/>
+                        </div>
+                    </form>
                 </div>
-            </Animate>
+            </Layout>
         </>
     )
 }
