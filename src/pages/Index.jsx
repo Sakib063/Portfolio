@@ -5,9 +5,9 @@ import Button from "../components/button.jsx";
 import {TwoTone} from "../components/headings.jsx";
 
 const STATS = [
-    {end: 2, label: 'Year Of Experience'},
+    {end: 2, suffix: '+', label: 'Years Of Experience'},
     {end: 11, label: 'Projects Completed'},
-    {end: 271, label: 'GitHub Commits'},
+    {end: 1, label: 'Research Publication'},
 ]
 
 const Index = () => {
@@ -24,17 +24,19 @@ const Index = () => {
                     </h1>
                     <p className='my-2 text-2xl font-bold uppercase sm:text-3xl lg:text-4xl'>Software Engineer</p>
                     <p className='mt-2 leading-relaxed'>
-                        Greetings and salutations, I am Saadman a programming enthusiast and a skilled software
-                        engineer. I am well versed in various programming languages and frameworks. I consider myself
-                        a team player as well as a quick and adaptive learner. I want to apply my knowledge and skills
-                        in the software development field and become a successful individual.
+                        Greetings, I am a programming enthusiast and a skilled software engineer. I am well versed in
+                        various programming languages, software architecture and frameworks. I consider myself a team
+                        player as well as a quick and adaptive learner. My passion is to work in intricate eco-systems
+                        where I can work hands-on in the SDLC process such as the analysis, development and deployment
+                        steps. I wish to apply my knowledge and skills in the software development field and become a
+                        successful individual. I dream about leading my own software engineering team.
                     </p>
                     <div className='my-10 grid w-full grid-cols-1 gap-6 sm:grid-cols-3'>
                         {STATS.map(stat => (
                             <div key={stat.label}
                                  className='flex items-center justify-center gap-3 lg:justify-start'>
                                 <CountUp className='text-4xl font-black text-brand xl:text-5xl' end={stat.end}
-                                         duration={3}/>
+                                         suffix={stat.suffix} duration={3}/>
                                 <p className='max-w-24 text-left leading-snug'>{stat.label}</p>
                             </div>
                         ))}

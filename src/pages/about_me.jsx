@@ -64,6 +64,13 @@ const PERSONAL = [
     {label: 'Hobbies', value: 'Gaming, Traveling, Reading'},
 ]
 
+const CONTACTS = [
+    {icon: 'mail-unread-sharp', label: 'Email', value: 'saadmansakib275@gmail.com', href: 'mailto:saadmansakib275@gmail.com'},
+    {icon: 'phone-portrait-sharp', label: 'Phone', value: '+8801635028005', href: 'tel:+8801635028005'},
+    {icon: 'logo-linkedin', label: 'LinkedIn', value: 'saadman-sakib-mihad', href: 'https://www.linkedin.com/in/saadman-sakib-mihad-507000279/', external: true},
+    {icon: 'logo-github', label: 'GitHub', value: 'Sakib063', href: 'https://github.com/Sakib063', external: true},
+]
+
 const Timeline = ({heading, icon, items}) => (
     <div>
         <h3 className='mb-6 text-xl font-bold sm:text-2xl'>{heading}</h3>
@@ -115,6 +122,34 @@ const AboutMe = () => {
                     </div>
                 ))}
             </dl>
+
+            <Divider/>
+
+            <section id='contact' className='scroll-mt-24 md:scroll-mt-12'>
+                <SectionHeading text='Get In' accent='Touch'/>
+                <p className='mx-auto mb-10 max-w-2xl text-center leading-relaxed'>
+                    Please do not hesitate to contact me. I am always up for talking about fresh endeavors, original
+                    concepts, or chances to contribute to your goals.
+                </p>
+                <ul className='mx-auto grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2'>
+                    {CONTACTS.map(item => (
+                        <li key={item.label}>
+                            <a href={item.href}
+                               {...(item.external ? {target: '_blank', rel: 'noopener noreferrer'} : {})}
+                               className='group flex items-center gap-4 rounded-xl bg-surface px-5 py-4 transition-colors duration-300 hover:bg-brand'>
+                                <span className='flex text-3xl text-brand transition-colors duration-300 group-hover:text-white'>
+                                    <ion-icon name={item.icon}></ion-icon>
+                                </span>
+                                <span className='min-w-0'>
+                                    <span className='block text-sm font-semibold uppercase text-brand transition-colors duration-300 group-hover:text-white'>{item.label}</span>
+                                    <span className='block break-all'>{item.value}</span>
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
             <div className='mt-12 flex justify-center md:justify-end'>
                 <Button label='More of Me' icon='arrow-forward-sharp' to='/my-stories'/>
             </div>
