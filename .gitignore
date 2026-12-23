@@ -1,24 +1,35 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Dependencies
+node_modules/
 
-node_modules
-dist
-dist-ssr
+# Build output and caches
+dist/
+dist-ssr/
+.vite/
+.eslintcache
+coverage/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
 *.local
 
-# Editor directories and files
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Claude Code: share launch.json, keep personal settings and worktrees out
+.claude/settings.local.json
+.claude/worktrees/
+
+# Editors
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
+.idea/
 *.sw?
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini

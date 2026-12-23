@@ -1,38 +1,35 @@
-import * as React from "react";
-import * as ReactDOM from "react-dom/client";
+import {StrictMode} from "react";
+import {createRoot} from "react-dom/client";
 import {createBrowserRouter, Navigate, RouterProvider} from "react-router-dom";
 import './styles/global.css'
-import Index from "./pages/Index.jsx";
-import AboutMe from "./pages/about_me.jsx";
-import Projects from "./pages/projects.jsx";
-import Stories from "./pages/stories.jsx";
+import Layout from "./components/layout.jsx";
+import Home from "./pages/home.jsx";
+import NotFound from "./pages/not_found.jsx";
+import Story from "./pages/story.jsx";
 
-const router=createBrowserRouter([
+// Pages from the previous version of the site, so old links keep working.
+// eslint-disable-next-line react-refresh/only-export-components
+const MOVED = {
+    '/about-me': '/#experience',
+    '/projects': '/#projects',
+    '/my-stories': '/#stories',
+    '/contact': '/#contact',
+}
+
+const router = createBrowserRouter([
     {
-        path:'/',
-        element:<Index />
+        element: <Layout/>,
+        children: [
+            {path: '/', element: <Home/>},
+            {path: '/stories/:slug', element: <Story/>},
+            ...Object.entries(MOVED).map(([path, to]) => ({path, element: <Navigate to={to} replace/>})),
+            {path: '*', element: <NotFound/>},
+        ],
     },
-    {
-        path:'/about-me',
-        element:<AboutMe />
-    },
-    {
-        path:'/projects',
-        element:<Projects />
-    },
-    {
-        path:'/contact',
-        // Contact details now live on the About page; keep old links working.
-        element:<Navigate to='/about-me#contact' replace />
-    },
-    {
-        path:'/my-stories',
-        element:<Stories />
-    }
 ])
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-    <React.StrictMode>
-      <RouterProvider router={router}/>
-  </React.StrictMode>,
+createRoot(document.getElementById('root')).render(
+    <StrictMode>
+        <RouterProvider router={router}/>
+    </StrictMode>,
 )
