@@ -58,7 +58,7 @@ export const EXPERIENCE = [
         place: 'Dhaka, Bangladesh',
         dates: 'May 2024 – Aug 2024',
         pipeline: {
-            caption: 'Laravel work, from request to database',
+            caption: 'Backend work, from request to database',
             steps: [
                 {name: 'REST API', detail: 'Receives requests'},
                 {name: 'Laravel', detail: 'MVC application modules'},
